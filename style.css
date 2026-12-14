@@ -140,3 +140,30 @@ footer {
         padding: 15px;
     }
 }
+/* Project Cards using Flexbox */
+#projects {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+#projects h2 {
+    width: 100%;
+}
+
+#projects article {
+    flex: 1 1 220px;
+    margin: 0;
+    transition: 0.3s;
+}
+
+#projects article:hover {
+    transform: translateY(-5px);
+}
+
+/* Mobile View */
+@media (max-width: 600px) {
+    #projects {
+        flex-direction: column;
+    }
+}
