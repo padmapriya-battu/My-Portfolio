@@ -104,6 +104,27 @@
             themeButton.textContent = "Dark Mode";
         }
     });
+  // Contact Form Validation
+const contactForm = document.getElementById("contactForm");
+const emailInput = document.getElementById("email");
+const emailError = document.getElementById("emailError");
+
+contactForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const email = emailInput.value.trim();
+
+    if (email === "") {
+        emailError.textContent = "Email is required!";
+    } 
+    else if (!emailInput.checkValidity() || !emailInput.value.includes("@")) {
+        emailError.textContent = "Please enter a valid email!";
+    } 
+    else {
+        emailError.textContent = "";
+        alert("Form submitted successfully!");
+    }
+});
 </script>
 
 </body>
