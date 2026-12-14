@@ -198,3 +198,49 @@ body.dark-mode nav a {
 body.dark-mode footer {
     background-color: #222;
 }
+
+/* Dark Mode */
+body.dark-mode {
+    background-color: #121212;
+    color: white;
+}
+
+body.dark-mode section {
+    background-color: #222;
+    color: white;
+}
+
+body.dark-mode section h2 {
+    color: lightblue;
+}
+
+body.dark-mode article {
+    background-color: #333;
+    color: white;
+}
+
+body.dark-mode nav {
+    background-color: #333;
+}
+
+body.dark-mode nav a {
+    color: white;
+}
+
+body.dark-mode footer {
+    background-color: #222;
+}
+
+/* Back to Top Button */
+#backToTop {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 100;
+    background-color: navy;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+}
+
