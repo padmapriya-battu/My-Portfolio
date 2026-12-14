@@ -20,6 +20,7 @@
         <p>Welcome to my personal portfolio!</p>
     </header>
 
+    <!-- Navigation -->
     <nav>
         <a href="#about">About</a>
         <a href="#skills">Skills</a>
@@ -96,10 +97,13 @@
         <p>Copyright 2026 Padmapriya. All Rights Reserved.</p>
     </footer>
 
+    <!-- Back to Top Button -->
+    <button id="backToTop">↑ Back to Top</button>
+
     <!-- JavaScript -->
     <script>
 
-        // Dark and Light Mode
+        // 1. Dark and Light Mode
         const themeButton = document.getElementById("themeToggle");
 
         themeButton.addEventListener("click", function() {
@@ -114,7 +118,8 @@
 
         });
 
-        // Contact Form Validation
+
+        // 2. Contact Form Validation
         const contactForm = document.getElementById("contactForm");
         const emailInput = document.getElementById("email");
         const emailError = document.getElementById("emailError");
@@ -129,18 +134,41 @@
 
                 emailError.textContent = "Email is required!";
 
-            } 
+            }
             else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
 
                 emailError.textContent = "Please enter a valid email!";
 
-            } 
+            }
             else {
 
                 emailError.textContent = "";
                 alert("Form submitted successfully!");
 
             }
+
+        });
+
+
+        // 3. Back to Top Button
+        const topButton = document.getElementById("backToTop");
+
+        window.addEventListener("scroll", function() {
+
+            if (window.scrollY > 200) {
+                topButton.style.display = "block";
+            } else {
+                topButton.style.display = "none";
+            }
+
+        });
+
+        topButton.addEventListener("click", function() {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
 
         });
 
