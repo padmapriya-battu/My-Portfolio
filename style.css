@@ -1,31 +1,54 @@
  
-/* General Styling */
+/* =========================
+   GENERAL STYLING
+========================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+:root {
+    --primary: #1E3A8A;
+    --accent: #3B82F6;
+    --btn-hover: #2563EB;
+    --bg: #F1F5F9;
+    --surface: #FFFFFF;
+    --text: #1E293B;
+    --border: #CBD5E1;
+}
+
 body {
- font-family: 'Poppins', sans-serif;
     font-family: 'Poppins', sans-serif;
-    background-color: #f0f4f8;
-    color: #333;
+    font-size: 16px;
     line-height: 1.6;
+    background-color: var(--bg);
+    color: var(--text);
     padding: 20px;
 }
 
-/* Header */
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* =========================
+   HEADER
+========================= */
+
 header {
-    background-color: navy;
+    background: linear-gradient(135deg, #172554, var(--primary));
     color: white;
     text-align: center;
-    padding: 30px;
-    border-radius: 10px;
+    padding: 40px 20px;
+    border-radius: 12px;
 }
 
 header h1 {
     color: white;
+    font-size: 36px;
+    font-weight: 700;
     margin-bottom: 10px;
 }
 
@@ -33,47 +56,59 @@ header p {
     font-size: 18px;
 }
 
-/* Navigation */
+/* =========================
+   NAVIGATION
+========================= */
+
 nav {
-    background-color: lightblue;
-    padding: 15px;
+    background-color: #DBEAFE;
+    padding: 12px;
     text-align: center;
-    margin: 15px 0;
+    margin: 20px 0;
     border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
 }
 
 nav a {
-    margin: 10px;
     text-decoration: none;
-    color: navy;
-    font-weight: bold;
-    background: none;
-    padding: 5px;
+    color: var(--primary);
+    font-size: 16px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 6px;
+    transition: 0.3s ease;
 }
 
 nav a:hover {
+    background-color: var(--primary);
     color: white;
-    background-color: navy;
-    border-radius: 5px;
 }
 
-/* Main Sections */
+/* =========================
+   MAIN SECTIONS
+========================= */
+
 main {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 20px;
 }
 
 section {
-    background-color: white;
-    padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    background-color: var(--surface);
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
 }
 
 section h2 {
-    color: navy;
-    margin-bottom: 12px;
+    color: var(--primary);
+    font-size: 26px;
+    font-weight: 600;
+    margin-bottom: 15px;
 }
 
 section p {
@@ -83,68 +118,18 @@ section p {
 section img {
     margin-top: 15px;
     max-width: 100%;
-}
-
-/* Projects */
-article {
-    background-color: #f0f4f8;
-    padding: 15px;
-    margin: 10px 0;
+    height: auto;
     border-radius: 8px;
 }
 
-/* Contact Form */
-input, textarea {
-    padding: 10px;
-    width: 100%;
-    margin-top: 5px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-}
+/* =========================
+   PROJECT CARDS
+========================= */
 
-button {
-    background-color: navy;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-}
-
-button:hover {
-    background-color: #4169e1;
-}
-
-/* Footer */
-footer {
-    background-color: navy;
-    color: white;
-    text-align: center;
-    padding: 15px;
-    margin-top: 20px;
-    border-radius: 8px;
-}
-
-/* Mobile Responsive */
-@media (max-width: 600px) {
-    body {
-        padding: 10px;
-    }
-
-    nav a {
-        display: inline-block;
-        margin: 5px;
-    }
-
-    section {
-        padding: 15px;
-    }
-}
-/* Project Cards using Flexbox */
 #projects {
     display: flex;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: 20px;
 }
 
 #projects h2 {
@@ -153,94 +138,197 @@ footer {
 
 #projects article {
     flex: 1 1 220px;
-    margin: 0;
-    transition: 0.3s;
+    min-width: 0;
+    background-color: var(--bg);
+    padding: 20px;
+    border-left: 4px solid var(--accent);
+    border-radius: 10px;
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
 }
 
 #projects article:hover {
     transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.12);
 }
 
-/* Mobile View */
-@media (max-width: 600px) {
-    #projects {
-        flex-direction: column;
-    }
+#projects article h3 {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 10px;
 }
-/* Dark Mode */
+
+/* =========================
+   SKILLS
+========================= */
+
+#skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* =========================
+   CONTACT FORM
+========================= */
+
+input,
+textarea {
+    width: 100%;
+    padding: 12px;
+    margin-top: 6px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 16px;
+}
+
+input:focus,
+textarea:focus {
+    outline: 2px solid var(--accent);
+    border-color: var(--accent);
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    background-color: var(--primary);
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.3s ease,
+                transform 0.2s ease;
+}
+
+button:hover {
+    background-color: var(--btn-hover);
+    transform: translateY(-2px);
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background-color: var(--primary);
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 20px;
+    border-radius: 10px;
+    font-size: 14px;
+}
+
+/* =========================
+   DARK MODE
+========================= */
+
 body.dark-mode {
-    background-color: #121212;
-    color: white;
+    --bg: #0F172A;
+    --surface: #1E293B;
+    --text: #E2E8F0;
+    --primary: #93C5FD;
+    --accent: #60A5FA;
+    --btn-hover: #2563EB;
+    --border: #475569;
 }
 
-body.dark-mode section {
-    background-color: #222;
-    color: white;
-}
-
-body.dark-mode section h2 {
-    color: lightblue;
-}
-
-body.dark-mode article {
-    background-color: #333;
-    color: white;
+body.dark-mode header {
+    background: #1E293B;
 }
 
 body.dark-mode nav {
-    background-color: #333;
+    background-color: #1E293B;
 }
 
 body.dark-mode nav a {
+    color: #E2E8F0;
+}
+
+body.dark-mode nav a:hover {
+    background-color: #3B82F6;
     color: white;
+}
+
+body.dark-mode #projects article {
+    background-color: #334155;
 }
 
 body.dark-mode footer {
-    background-color: #222;
+    background-color: #1E293B;
+    color: #E2E8F0;
 }
 
-/* Dark Mode */
-body.dark-mode {
-    background-color: #121212;
-    color: white;
-}
+/* =========================
+   BACK TO TOP BUTTON
+========================= */
 
-body.dark-mode section {
-    background-color: #222;
-    color: white;
-}
-
-body.dark-mode section h2 {
-    color: lightblue;
-}
-
-body.dark-mode article {
-    background-color: #333;
-    color: white;
-}
-
-body.dark-mode nav {
-    background-color: #333;
-}
-
-body.dark-mode nav a {
-    color: white;
-}
-
-body.dark-mode footer {
-    background-color: #222;
-}
-
-/* Back to Top Button */
 #backToTop {
     display: none;
     position: fixed;
     bottom: 20px;
     right: 20px;
     z-index: 100;
-    background-color: navy;
-    color: white;
     padding: 12px 18px;
     border-radius: 8px;
 }
 
+/* =========================
+   TABLET & MOBILE
+========================= */
+
+@media (max-width: 768px) {
+    body {
+        padding: 12px;
+    }
+
+    section {
+        padding: 20px;
+    }
+
+    #projects {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    #projects article {
+        flex: none;
+        width: 100%;
+    }
+
+    nav {
+        gap: 5px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+    header h1 {
+        font-size: 26px;
+    }
+
+    header p {
+        font-size: 16px;
+    }
+
+    section h2 {
+        font-size: 22px;
+    }
+
+    nav a {
+        padding: 6px 12px;
+        font-size: 15px;
+    }
+
+    button {
+        max-width: 100%;
+    }
+}
